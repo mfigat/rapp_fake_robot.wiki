@@ -8,25 +8,17 @@
 W ramach Hackatonu udostępnione zostaną dwa roboty: Nao oraz Elektron. Oba roboty udostępniają szereg serwisów: komunikacyjne, wizyjne oraz ruchowe. Na cele symulacyjne przygotowano symulator Elektrona oraz pakiet rapp_fake_robot, udostępniający podstawowe serwisy komunikacyjne.
 
 Pakiet rapp_fake_robot zawiera dwa serwisy:
-* \rapp_say - serwis przekształcający wejście w postaci tekstu na dźwięk (textToSpeech)
+### \rapp_say - serwis przekształcający wejście w postaci tekstu na dźwięk
 
-Parametry wejściowe:
-
+* Parametry wejściowe:
 request - tekst do syntezy
-
 language - język w jakim ma być realizowa synteza dźwięku (użyj języka angielskiego)
-
-Parametry wyjściowe:
-
+* Parametry wyjściowe:
 response - czy synteza dźwieku zakończyła się pozytywnie
+### \rapp_record - serwis nagrywający dźwięk przez zadany czas
 
-* \rapp_record - serwis nagrywający dźwięk przez zadany czas
-
-Parametry wejściowe:
-
+* Parametry wejściowe:
 recordingTime - czas przez który ma być nagrywany dźwięk
-
-Parametry wyjściowe:
-
+*Parametry wyjściowe:
 recordedFileDest - ścieżka do nagranego pliku
 
