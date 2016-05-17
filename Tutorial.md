@@ -9,7 +9,7 @@ W ramach Hackatonu udostępnione zostaną dwa roboty: Nao oraz Elektron. Oba rob
 
 Pakiet rapp_fake_robot zawiera dwa serwisy:  
 * \rapp_say - serwis przekształcający wejście w postaci tekstu na dźwięk  
-Parametry wejściowe:  
+<b>Parametry wejściowe:</b>  
 request - tekst do syntezy  
 language - język w jakim ma być realizowa synteza dźwięku (użyj języka angielskiego)  
 Parametry wyjściowe:  
