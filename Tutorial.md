@@ -21,7 +21,7 @@ recordingTime - czas przez który ma być nagrywany dźwięk
 <b>Parametry wyjściowe:</b>    
 recordedFileDest - ścieżka do nagranego pliku
 
-## Instalacja
+## Instalacja i pobranie
 Pakiet rapp_fake_robot wymaga instalacji dwóch zewnętrznych programów festival - do syntezy dźwięku oraz vorbis-tools - zestawu narzędzi służących do nagrywania dźwięku.
 
 Zainstaluj oba programy wpisując w konsoli następujące polecenia:  
@@ -35,10 +35,41 @@ oraz
 sudo apt-get install vorbis-tools
 ```
 
+Dodatkowo należy stworzyć katalog roboczy w którym będzie znajdował się pakiet rapp_fake_robot. Wykonaj kolejne kroki w celu stworzenia katalogu roboczego oraz pobrania pakietu z github'a:
+
+* <b>Zainicjuj workspace:</b>  
+```
+source /opt/ros/indigo/setup.bash
+mkdir -p ~/path_do_workspace/your_workspace/src
+cd ~/path_do_workspace/your_workspace/src
+catkin_init_workspace
+```
+
+* <b>Pobierz pakiet z githuba:</b>
+```
+cd ~/path_do_workspace/your_workspace/src
+git clone https://github.com/mfigat/rapp_fake_robot.git 
+```
+
+* <b>Skompiluj pakiet:</b>
+```
+source /opt/ros/indigo/setup.bash
+cd ~/path_do_workspace/your_workspace
+catkin_make
+```
+
 ## Uruchomienie
 Pakiet rapp_fake_robot zawiera dwa skrypty napisane w języku Python:
 * fake_nao_comm.py - plik udostępniający dwa serwisy: /rapp_say oraz /rapp_record. Korzysta ze skryptów bashowych say.sh oraz record.sh
 * test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py
 
 W celu przetestowania działania serwisów należy wykonać następujące kroki:
-* Wyedytuj plik fake_nao_comm.py - plik (na samej górze) zawiera ścieżki do skryptów bashowych say.sh oraz record.sh. Wyedytuj je zgodnie z zasadą: path_to_script_say='./ścieżka_do_pakietu/rapp_fake_robot/scripts/say.sh' oraz path_to_script_record='./ścieżka_do_pakietu/rapp_fake_robot/scripts/record.sh'
+* Wyedytuj plik fake_nao_comm.py - plik (na samej górze) zawiera ścieżki do skryptów bashowych say.sh oraz record.sh. Wyedytuj je zgodnie z zasadą: path_to_script_say='./path_to_rapp_fake_robot/scripts/say.sh' oraz path_to_script_record='./path_to_rapp_fake_robot/scripts/record.sh'
+* Skompiluj pakiet
+```
+cd path_to_rapp_fake_robot/
+```
+* Uruchom serwer udostępniający serwisy: /rapp_say oraz /rapp_record
+```
+
+```
