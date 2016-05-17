@@ -4,8 +4,8 @@
 * Instalacja
 * Uruchomienie
 
-## # Wprowadzenie
-W ramach Hackatonu udostępnione zostaną dwa roboty: Nao oraz Elektron. Oba roboty udostępniają szereg serwisów: komunikacyjne, wizyjne oraz ruchowe. Na cele symulacyjne przygotowano symulator Elektrona oraz pakiet rapp_fake_robot, udostępniający podstawowe serwisy komunikacyjne.
+## Wprowadzenie
+W ramach Hackatonu udostępnione zostaną dwa roboty: Nao oraz Elektron. Oba roboty udostępniają szereg serwisów: komunikacyjne, wizyjne oraz ruchowe. Na cele symulacyjne przygotowano symulator Elektrona oraz pakiet rapp_fake_robot, udostępniający podstawowe serwisy komunikacyjne. Pakiet ten umożliwia testowanie podstawowych metod komunikacyjnych na własnym sprzęcie.
 
 Pakiet rapp_fake_robot zawiera dwa serwisy:  
 * \rapp_say - serwis przekształcający wejście w postaci tekstu na dźwięk  
@@ -21,3 +21,5 @@ recordingTime - czas przez który ma być nagrywany dźwięk
 <b>Parametry wyjściowe:</b>    
 recordedFileDest - ścieżka do nagranego pliku
 
+## Instalacja
+Pakiet rapp_fake_robot korzysta z dwóch zewnętrznych programów: festival - do syntezy dźwięku oraz 
