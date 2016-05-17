@@ -1,7 +1,8 @@
+
 # Tutorial podzielony został na trzy części:
-a) Wprowadzenie
-b) Instalacja
-c) Uruchomienie
+* Wprowadzenie
+* Instalacja
+* Uruchomienie
 
 ## # Wprowadzenie
 W ramach Hackatonu udostępnione zostaną dwa roboty: Nao oraz Elektron. Oba roboty udostępniają szereg serwisów: komunikacyjne, wizyjne oraz ruchowe. Na cele symulacyjne przygotowano symulator Elektrona oraz pakiet rapp_fake_robot, udostępniający podstawowe serwisy komunikacyjne.
