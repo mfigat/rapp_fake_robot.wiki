@@ -26,7 +26,11 @@ Pakiet rapp_fake_robot wymaga instalacji dwóch zewnętrznych programów festiva
 
 Zainstaluj oba programy wpisując w konsoli następujące polecenia:  
 <b>festival:</b>  
-    sudo apt-get install festival
+```
+sudo apt-get install festival
+```
 oraz  
 <b>vorbis-tools:</b>  
-    sudo apt-get install vorbis-tools
+```
+sudo apt-get install vorbis-tools
+```
