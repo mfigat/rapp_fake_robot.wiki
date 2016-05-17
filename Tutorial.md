@@ -12,12 +12,12 @@ Pakiet rapp_fake_robot zawiera dwa serwisy:
 <b>Parametry wejściowe:</b>  
 request - tekst do syntezy  
 language - język w jakim ma być realizowa synteza dźwięku (użyj języka angielskiego)  
-Parametry wyjściowe:  
+<b>Parametry wyjściowe:</b>    
 response - czy synteza dźwieku zakończyła się pozytywnie
 
 * \rapp_record - serwis nagrywający dźwięk przez zadany czas  
-Parametry wejściowe:  
+<b>Parametry wejściowe:</b>    
 recordingTime - czas przez który ma być nagrywany dźwięk  
-Parametry wyjściowe:  
+<b>Parametry wyjściowe:</b>    
 recordedFileDest - ścieżka do nagranego pliku
 
