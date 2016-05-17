@@ -25,12 +25,12 @@ recordedFileDest - ścieżka do nagranego pliku
 Pakiet rapp_fake_robot wymaga instalacji dwóch zewnętrznych programów festival - do syntezy dźwięku oraz vorbis-tools - zestawu narzędzi służących do nagrywania dźwięku.
 
 Zainstaluj oba programy wpisując w konsoli następujące polecenia:  
-<b>Instalacja programu festival:</b>  
+* <b>Instalacja programu festival:</b>  
 ```
 sudo apt-get install festival
 ```
-oraz  
-<b>Instalacja narzędzi vorbis-tools:</b>  
+
+* <b>Instalacja narzędzi vorbis-tools:</b>  
 ```
 sudo apt-get install vorbis-tools
 ```
@@ -64,12 +64,26 @@ Pakiet rapp_fake_robot zawiera dwa skrypty napisane w języku Python:
 * test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py
 
 W celu przetestowania działania serwisów należy wykonać następujące kroki:
-* Wyedytuj plik fake_nao_comm.py - plik (na samej górze) zawiera ścieżki do skryptów bashowych say.sh oraz record.sh. Wyedytuj je zgodnie z zasadą: path_to_script_say='./path_to_rapp_fake_robot/scripts/say.sh' oraz path_to_script_record='./path_to_rapp_fake_robot/scripts/record.sh'
-* Skompiluj pakiet
+* <b>Wyedytuj plik fake_nao_comm.py</b>
+Plik (na samej górze) zawiera ścieżki do skryptów bashowych say.sh oraz record.sh. Wyedytuj je zgodnie z zasadą: path_to_script_say='./path_to_rapp_fake_robot/scripts/say.sh' oraz path_to_script_record='./path_to_rapp_fake_robot/scripts/record.sh'
+
+* <b>Uruchom serwer udostępniający serwisy: /rapp_say oraz /rapp_record</b>
 ```
-cd path_to_rapp_fake_robot/
-```
-* Uruchom serwer udostępniający serwisy: /rapp_say oraz /rapp_record
+cd ~/path_do_workspace/your_workspace
+source devel/setup.bash
+roslaunch rapp_fake_robot rapp_fake_robot.launch
 ```
 
+* <b>Uruchom klienta testującego serwisy:</b>
+W tym kroku zostanie uruchomiony klient testujący działanie dwóch serwisów: /rapp_say oraz /rapp_record. Wywołując klienta przekazujemy odpowiednie argumenty wejściowe: [tekst_do_syntezy czas_nagrywania]. Klient wykona sekwencyjnie syntezę tekstu wejściowego, a następnie nagranie dźwięku przez zadany czas. 
+
+Otwórz nowy terminal i wpisz w nim następujące polecenia:
 ```
+cd ~/path_do_workspace/your_workspace
+source devel/setup.bash
+# Pierwszy parametr przekazany dotyczy tekstu do syntezy, drugi czasu nagrywania dźwięku
+# rosrun rapp_fake_robot test.py tekst_do_syntezy czas_nagrywania
+# Przykładowe wywołanie:
+rosrun rapp_fake_robot test.py "Ala has a cat" 5
+```
+Z głośników komputera powinien być słyszalny dźwięk: "Ala has a cat". A następnie nagrany zostanie dźwięk do pliku o ścieżce zdefiniowanej w file_name umieszczonej w skrypcie fake_nao_comm.py
