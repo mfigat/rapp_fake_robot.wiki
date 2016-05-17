@@ -34,3 +34,11 @@ oraz
 ```
 sudo apt-get install vorbis-tools
 ```
+
+## Uruchomienie
+Pakiet rapp_fake_robot zawiera dwa skrypty napisane w języku Python:
+* fake_nao_comm.py - plik udostępniający dwa serwisy: /rapp_say oraz /rapp_record. Korzysta ze skryptów bashowych say.sh oraz record.sh
+* test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py
+
+W celu przetestowania działania serwisów należy wykonać następujące kroki:
+* Wyedytuj plik fake_nao_comm.py - plik (na samej górze) zawiera ścieżki do skryptów bashowych say.sh oraz record.sh. Wyedytuj je zgodnie z zasadą: path_to_script_say='./ścieżka_do_pakietu/rapp_fake_robot/scripts/say.sh' oraz path_to_script_record='./ścieżka_do_pakietu/rapp_fake_robot/scripts/record.sh'
