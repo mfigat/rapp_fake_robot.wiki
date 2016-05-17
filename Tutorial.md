@@ -25,8 +25,8 @@ recordedFileDest - ścieżka do nagranego pliku
 Pakiet rapp_fake_robot wymaga instalacji dwóch zewnętrznych programów festival - do syntezy dźwięku oraz vorbis-tools - zestawu narzędzi służących do nagrywania dźwięku.
 
 Zainstaluj oba programy wpisując w konsoli następujące polecenia:  
-<b>festival</b>  
+<b>festival:</b>  
     sudo apt-get install festival
 oraz  
-<b>vorbis-tools</b>  
+<b>vorbis-tools:</b>  
     sudo apt-get install vorbis-tools
