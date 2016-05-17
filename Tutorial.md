@@ -61,7 +61,7 @@ catkin_make
 ## Uruchomienie
 Pakiet rapp_fake_robot zawiera dwa skrypty napisane w języku Python:
 * fake_nao_comm.py - plik udostępniający dwa serwisy: /rapp_say oraz /rapp_record. Korzysta ze skryptów bashowych say.sh oraz record.sh
-* test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py
+* test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py, wykorzystuje skrypt fake_nao_wrapper.py udostępniający funkcje obudowujące komunikację z serwerem z wykorzystaniem struktury ramowej ROS.
 
 W celu przetestowania działania serwisów należy wykonać następujące kroki:
 * <b>Wyedytuj plik fake_nao_comm.py</b>
