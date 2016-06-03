@@ -21,23 +21,44 @@ recordingTime - czas przez który ma być nagrywany dźwięk
 <b>Parametry wyjściowe:</b>    
 recordedFileDest - ścieżka do nagranego pliku
 
-## Instalacja i pobranie
-Pakiet rapp_fake_robot wymaga instalacji dwóch zewnętrznych programów festival - do syntezy dźwięku oraz vorbis-tools - zestawu narzędzi służących do nagrywania dźwięku.
+## Installation and environment configuration
+Packet rapp_fake_robot requires an installation of two external programs: festival - to synthesize sound and vorbis-tools - a toolchain used to record sound.
 
-Zainstaluj oba programy wpisując w konsoli następujące polecenia:  
-* <b>Instalacja programu festival:</b>  
+Install both programs following the given commands:  
+* <b>Installation of festival:</b>  
 ```
 sudo apt-get install festival
 ```
 
-* <b>Instalacja narzędzi vorbis-tools:</b>  
+* <b>Installation of vorbis-tools:</b>  
 ```
 sudo apt-get install vorbis-tools
 ```
 
-Dodatkowo należy stworzyć katalog roboczy w którym będzie znajdował się pakiet rapp_fake_robot. Wykonaj kolejne kroki w celu stworzenia katalogu roboczego oraz pobrania pakietu z github'a:
+Configure your sound settings and adjust the volume using the alsamixer program. Alsamixer is a graphical mixer program for the Advanced Linux Sound Architecture. Follow the given steps:
+* <b>Open alsamixer console:</b>
+```
+alsamixer
+```
+* <b>Turn to Capture option:</b>
+```
+Press F4
+```
 
-* <b>Zainicjuj workspace:</b>  
+* <b>Set appropriate values:</b>
+If you are using <b>internal microphone</b> set value of Internal Mic Boost to 100 and value of Capture to 18. When you are using <b>external microphone</b> set an appropriate Input Source (Rear Mic or Front Mic) and set a value of Capture to 100.
+
+* <b>Save configurations:</b>
+Exit alsamixer and save sound configurations into <b>/var/lib/alsa/asound.state</b> file. Every startup alsamixer configurations will be loaded from a file. Follow the given steps.
+```
+Press Esc # exit alsamixer program
+sudo alsactl store # saves alsamixer configurations into a file
+```
+
+## Download and compilation of rapp_fake_robot package
+Additionally it is required to create a workspace where rapp_fake_robot will be downloaded. Follow the given steps in order to create a workspace and download from github aforementioned package:
+
+* <b>Initiate workspace:</b>  
 ```
 source /opt/ros/indigo/setup.bash
 mkdir -p ~/path_do_workspace/your_workspace/src
@@ -45,20 +66,20 @@ cd ~/path_do_workspace/your_workspace/src
 catkin_init_workspace
 ```
 
-* <b>Pobierz pakiet z githuba:</b>
+* <b>Download package from github:</b>
 ```
 cd ~/path_do_workspace/your_workspace/src
 git clone https://github.com/mfigat/rapp_fake_robot.git 
 ```
 
-* <b>Skompiluj pakiet:</b>
+* <b>Compile package:</b>
 ```
 source /opt/ros/indigo/setup.bash
 cd ~/path_do_workspace/your_workspace
 catkin_make
 ```
 
-## Uruchomienie
+## Test package
 Pakiet rapp_fake_robot zawiera dwa skrypty napisane w języku Python:
 * fake_nao_comm.py - plik udostępniający dwa serwisy: /rapp_say oraz /rapp_record. Korzysta ze skryptów bashowych say.sh oraz record.sh
 * test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py, wykorzystuje skrypt fake_nao_wrapper.py udostępniający funkcje obudowujące komunikację z serwerem z wykorzystaniem struktury ramowej ROS.
