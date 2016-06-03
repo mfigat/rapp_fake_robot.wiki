@@ -46,9 +46,11 @@ Press F4
 ```
 
 * <b>Set appropriate values:</b>
+
 If you are using <b>internal microphone</b> set value of Internal Mic Boost to 100 and value of Capture to 18. When you are using <b>external microphone</b> set an appropriate Input Source (Rear Mic or Front Mic) and set a value of Capture to 100.
 
 * <b>Save configurations:</b>
+
 Exit alsamixer and save sound configurations into <b>/var/lib/alsa/asound.state</b> file. Every startup alsamixer configurations will be loaded from a file. Follow the given steps.
 ```
 Press Esc # exit alsamixer program
