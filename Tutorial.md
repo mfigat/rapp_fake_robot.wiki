@@ -54,7 +54,7 @@ If you are using <b>internal microphone</b> set value of Internal Mic Boost to 1
 Exit alsamixer and save sound configurations into <b>/var/lib/alsa/asound.state</b> file. Every startup alsamixer configurations will be loaded from a file. Follow the given steps.
 ```
 Press Esc # exit alsamixer program
-sudo alsactl store # saves alsamixer configurations into a file
+sudo alsactl store # save alsamixer configurations into a file
 ```
 
 ## Download and compilation of rapp_fake_robot package
