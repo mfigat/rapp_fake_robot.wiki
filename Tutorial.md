@@ -1,25 +1,25 @@
 
-# Tutorial podzielony został na trzy części:
-* Wprowadzenie
-* Instalacja
-* Uruchomienie
+# Tutorial was divided into three parts:
+* Introduction
+* Installation
+* Testing
 
-## Wprowadzenie
-W ramach Hackatonu udostępnione zostaną dwa roboty: Nao oraz Elektron. Oba roboty udostępniają szereg serwisów: komunikacyjne, wizyjne oraz ruchowe. Na cele symulacyjne przygotowano symulator Elektrona oraz pakiet rapp_fake_robot, udostępniający podstawowe serwisy komunikacyjne. Pakiet ten umożliwia testowanie podstawowych metod komunikacyjnych na własnym sprzęcie.
+## Introduction
+During the Hackaton that was held in Warsaw in 20-21 May two robots were used: Nao and Elektron. Both of them provide number of services, such as: communication, vision and motion. Our team especially for enabling testing of services provided simulator of Elektron and simple exemplary package rapp_fake_robot. It provides basic communication services that can be tested on your private hardware (e.g. laptop).
 
-Pakiet rapp_fake_robot zawiera dwa serwisy:  
-* \rapp_say - serwis przekształcający wejście w postaci tekstu na dźwięk  
-<b>Parametry wejściowe:</b>  
-request - tekst do syntezy  
-language - język w jakim ma być realizowa synteza dźwięku (użyj języka angielskiego)  
-<b>Parametry wyjściowe:</b>    
-response - czy synteza dźwieku zakończyła się pozytywnie
+rapp_fake_robot package contains two services:  
+* \rapp_say - service that synthesize input string into the sound  
+<b>Input parameters:</b>  
+request - string to synthesize  
+language - language in which the sound will be synthesized (use english language)  
+<b>Output parameters:</b>    
+response - an information if the synthesis was completed successfully
 
-* \rapp_record - serwis nagrywający dźwięk przez zadany czas  
-<b>Parametry wejściowe:</b>    
-recordingTime - czas przez który ma być nagrywany dźwięk  
-<b>Parametry wyjściowe:</b>    
-recordedFileDest - ścieżka do nagranego pliku
+* \rapp_record - service that records sound for a given time
+<b>Input parameters:</b>    
+recordingTime - a time by which the sound will be recorded
+<b>Output parameters:</b>    
+recordedFileDest - a path to the recorded file
 
 ## Installation and environment configuration
 Packet rapp_fake_robot requires an installation of two external programs: festival - to synthesize sound and vorbis-tools - a toolchain used to record sound.
@@ -82,31 +82,30 @@ catkin_make
 ```
 
 ## Test package
-Pakiet rapp_fake_robot zawiera dwa skrypty napisane w języku Python:
-* fake_nao_comm.py - plik udostępniający dwa serwisy: /rapp_say oraz /rapp_record. Korzysta ze skryptów bashowych say.sh oraz record.sh
-* test.py - plik testujący serwisy udostępniane przez fake_nao_comm.py, wykorzystuje skrypt fake_nao_wrapper.py udostępniający funkcje obudowujące komunikację z serwerem z wykorzystaniem struktury ramowej ROS.
+Package rapp_fake_robot contains two main scripts written in Python:
+* fake_nao_comm.py - script that provides two services: /rapp_say oraz /rapp_record. It uses two bash scripts say.sh and record.sh
+* test.py - script that tests services provided by fake_nao_comm.py script. It uses fake_nao_wrapper.py script that provides functions that enclose ROS communication.
 
-W celu przetestowania działania serwisów należy wykonać następujące kroki:
-* <b>Wyedytuj plik fake_nao_comm.py</b>
-Plik (na samej górze) zawiera ścieżki do skryptów bashowych say.sh oraz record.sh. Wyedytuj je zgodnie z zasadą: path_to_script_say='./path_to_rapp_fake_robot/scripts/say.sh' oraz path_to_script_record='./path_to_rapp_fake_robot/scripts/record.sh'
+In order to test the provided services follow the given steps:
+* <b>Edit fake_nao_comm.py script</b>
+At the beginning of the script there were provided paths to bash scripts: say.sh and record.sh. Edit them according to the given rule: 
+path_to_script_say='./path_to_rapp_fake_robot/scripts/say.sh' and path_to_script_record='./path_to_rapp_fake_robot/scripts/record.sh'
 
-* <b>Uruchom serwer udostępniający serwisy: /rapp_say oraz /rapp_record</b>
+* <b>Launch server that provides services: /rapp_say and /rapp_record</b>
 ```
 cd ~/path_do_workspace/your_workspace
 source devel/setup.bash
 roslaunch rapp_fake_robot rapp_fake_robot.launch
 ```
 
-* <b>Uruchom klienta testującego serwisy:</b>
-W tym kroku zostanie uruchomiony klient testujący działanie dwóch serwisów: /rapp_say oraz /rapp_record. Wywołując klienta przekazujemy odpowiednie argumenty wejściowe: [tekst_do_syntezy czas_nagrywania]. Klient wykona sekwencyjnie syntezę tekstu wejściowego, a następnie nagranie dźwięku przez zadany czas. 
+* <b>Launch client that tests services:</b>
+In this step the client will be launched that tests two services: /rapp_say and /rapp_record. Launching client don't forget to pass appropriate input parameters, such as: [string_to_synthesize time_of_recording]. Client sequentially will synthesize the sound and then sound will be recording for a given time.
 
-Otwórz nowy terminal i wpisz w nim następujące polecenia:
+Create a new terminal and write the following commands:
 ```
 cd ~/path_do_workspace/your_workspace
 source devel/setup.bash
-# Pierwszy parametr przekazany dotyczy tekstu do syntezy, drugi czasu nagrywania dźwięku
-# rosrun rapp_fake_robot test.py tekst_do_syntezy czas_nagrywania
-# Przykładowe wywołanie:
+# Exemplary command:
 rosrun rapp_fake_robot test.py "Ala has a cat" 5
 ```
-Z głośników komputera powinien być słyszalny dźwięk: "Ala has a cat". A następnie nagrany zostanie dźwięk do pliku o ścieżce zdefiniowanej w file_name umieszczonej w skrypcie fake_nao_comm.py
+From the loudspeakers in your laptop you should hear the sound: "Ala has a cat". Next, the sound will be recording for 5 seconds and than, the recorded file will be saved under the path defined in fake_nao_comm.py path.
